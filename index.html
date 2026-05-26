@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>OAuth Callback</title>
+</head>
+<body>
+  <h1>OAuth Callback</h1>
+  <p>If you see this page, the OAuth redirect worked. You can close this window.</p>
+  <script>
+    // 把網址列上的 access_token 顯示出來方便除錯
+    const params = new URLSearchParams(window.location.search);
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    if (params.get('code')) document.body.innerHTML += '<p>Code: ' + params.get('code') + '</p>';
+    if (hash.get('access_token')) document.body.innerHTML += '<p>Token received</p>';
+  </script>
+</body>
+</html>
